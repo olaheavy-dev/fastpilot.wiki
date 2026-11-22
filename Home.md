@@ -2,7 +2,7 @@
 
 The developer wiki for **FastPilot** — a production RAG learning companion for FastAPI.
 New here? Start with [[onboarding]], then [[overview]]. This index lists every page; keep it
-current when you add or rename one (see [CLAUDE.md](https://github.com/sunkanmi-olawuwo/fastpilot/blob/main/CLAUDE.md) rule 3).
+current when you add or rename one (see [CLAUDE.md](https://github.com/olaheavy-dev/fastpilot/blob/main/CLAUDE.md) rule 3).
 
 ## Pages
 
@@ -21,8 +21,8 @@ current when you add or rename one (see [CLAUDE.md](https://github.com/sunkanmi-
 
 | Folder | Purpose |
 |---|---|
-| `raw/` | **Immutable** source documents / API contracts. Never edited — see [raw/ (immutable sources)](https://github.com/sunkanmi-olawuwo/fastpilot/tree/main/wiki/raw). Holds `openapi.json` (the live OpenAPI 3.1 contract). |
-| `plans/` | Forward-looking implementation plans, one per file. Starts empty — see [plans/](https://github.com/sunkanmi-olawuwo/fastpilot/tree/main/wiki/plans). |
+| `raw/` | **Immutable** source documents / API contracts. Never edited — see [raw/ (immutable sources)](https://github.com/olaheavy-dev/fastpilot/tree/main/wiki/raw). Holds `openapi.json` (the live OpenAPI 3.1 contract). |
+| `plans/` | Forward-looking implementation plans, one per file. Starts empty — see [plans/](https://github.com/olaheavy-dev/fastpilot/tree/main/wiki/plans). |
 | `assets/` | Diagram/image assets referenced by wiki pages (most diagrams are inline Mermaid). |
 
 ## Related docs (outside the wiki)

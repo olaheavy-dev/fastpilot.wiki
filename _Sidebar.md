@@ -10,4 +10,4 @@
 - [[Feature Coverage|feature-coverage]]
 - [[Change Log|log]]
 
-[↩ Repository](https://github.com/sunkanmi-olawuwo/fastpilot)
+[↩ Repository](https://github.com/olaheavy-dev/fastpilot)
