@@ -7,12 +7,11 @@
 - **pytest** (+ `pytest-asyncio` in `auto` mode, `pytest-cov`).
 - Config in `pyproject.toml`: `testpaths = ["tests"]`, `pythonpath = [".", "frontend"]`
   (so `import app` and `import api_client` both resolve).
-- **673 tests** in the default run (5 Dec 2026) across `tests/`: `test_api`, `test_pipeline`, `test_services`,
+- **~210 test functions** across `tests/` (`test_api`, `test_pipeline`, `test_services`,
   `test_agent`, `test_agent_endpoints`, `test_executor`, `test_security`, `test_components`,
-  `test_observability`, `test_registry`, `test_prompts`, `test_sse_parser`, `test_frontend`, `test_units`,
-  `test_golden` and `test_instruments` (for `evaluations/`), `tests/corpus/` (for `corpus/`, on synthetic fixtures),
+  `test_observability`, `test_registry`, `test_sse_parser`, `test_frontend`, `test_units`,
   `test_integration`, `test_visual`, `test_smoke`, plus `test_runner`, `test_runner_client` and
-  `test_runner_integration` for the runner sidecar.
+  `test_runner_integration` for the runner sidecar).
 
 ## Test tiers (markers)
 The **default run is hermetic and instant** — no network, no keys, < 10 s. Heavier tiers are
@@ -62,7 +61,7 @@ real `ConversationService` on **`fakeredis`** — plus a `build_client(...)` hel
   never 5xx.
 
 ## Coverage expectations
-- **90% line coverage gate** on `app/`, `runner/`, `corpus/` and `evaluations/`, enforced in CI (`--cov=app --cov=runner --cov=corpus --cov=evaluations --cov-fail-under=90`).
+- **90% line coverage gate** on `app/` and `runner/`, enforced in CI (`--cov=app --cov=runner --cov-fail-under=90`).
   Branch coverage is on (`tool.coverage.run`).
 - The deliberately-uncovered remainder is live-only code (real Redis/Qdrant/Opik build paths,
   the executor's forked-child `preexec_fn`), reached under `integration`/`live`.
@@ -72,7 +71,7 @@ real `ConversationService` on **`fakeredis`** — plus a `build_client(...)` hel
 ## Running
 ```bash
 uv run pytest                 # hermetic (default)
-uv run --frozen pytest --cov=app --cov=runner --cov=corpus --cov=evaluations --cov-report=term-missing --cov-fail-under=90   # like CI
+uv run --frozen pytest --cov=app --cov=runner --cov-report=term-missing --cov-fail-under=90   # like CI
 docker compose --profile test up -d redis-test
 REDIS_HOST=localhost REDIS_PORT=6380 REDIS_SSL=false uv run pytest -m integration
 ```
